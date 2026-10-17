@@ -97,6 +97,7 @@ func TestValidToolNames(t *testing.T) {
 			ToolConversationsHistory:        true,
 			ToolConversationsReplies:        true,
 			ToolConversationsAddMessage:     true,
+			ToolConversationsUpdateMessage:  true,
 			ToolReactionsAdd:                true,
 			ToolReactionsRemove:             true,
 			ToolAttachmentGetData:           true,
@@ -252,6 +253,20 @@ func TestShouldAddTool_WriteTool_AddMessage(t *testing.T) {
 
 		result := shouldAddTool(ToolConversationsAddMessage, []string{ToolConversationsHistory}, "SLACK_MCP_ADD_MESSAGE_TOOL")
 		assert.False(t, result, "write tool should NOT be registered when not in explicit enabledTools list")
+	})
+}
+
+func TestShouldAddTool_WriteTool_UpdateMessage(t *testing.T) {
+	t.Run("follows the add-message env var", func(t *testing.T) {
+		cleanup := setEnv("SLACK_MCP_ADD_MESSAGE_TOOL", "")
+		result := shouldAddTool(ToolConversationsUpdateMessage, []string{}, "SLACK_MCP_ADD_MESSAGE_TOOL")
+		cleanup()
+		assert.False(t, result, "update tool should NOT be registered without the add-message env var")
+
+		cleanup = setEnv("SLACK_MCP_ADD_MESSAGE_TOOL", "true")
+		defer cleanup()
+		result = shouldAddTool(ToolConversationsUpdateMessage, []string{}, "SLACK_MCP_ADD_MESSAGE_TOOL")
+		assert.True(t, result, "update tool should be registered when the add-message env var is set")
 	})
 }
 

@@ -257,6 +257,18 @@ Provide the content in exactly one of three ways: `file_path`, `content` or `con
 
 Maximum upload size is 100MB. Works in stealth mode (`xoxc`/`xoxd`) as well as with OAuth and bot tokens.
 
+### 20. conversations_update_message
+Edit a message you sent earlier in a public channel, private channel, or direct message (DM, or IM) conversation. It accepts the same formatting options as `conversations_add_message` and replaces the whole message.
+
+> **Note:** Editing is gated by the same `SLACK_MCP_ADD_MESSAGE_TOOL` environment variable and channel policy as `conversations_add_message`.
+
+- **Parameters:**
+  - `channel_id` (string, required): ID of the channel in format `Cxxxxxxxxxx` or its name starting with `#...` or `@...` aka `#general` or `@username_dm`.
+  - `ts` (string, required): Timestamp of the message to edit in format `1234567890.123456`, as returned when the message was posted.
+  - `text` (string, optional): New message text in the specified content_type format. Required unless `blocks` is given.
+  - `content_type` (string, default: "text/markdown"): Allowed values: 'text/markdown', 'text/plain'. Ignored when blocks is provided.
+  - `blocks` (string, optional): Raw Slack Block Kit JSON array. Takes precedence over text/content_type; `text` then becomes the notification fallback.
+
 ## Resources
 
 The Slack MCP Server exposes two special directory resources for easy access to workspace metadata:
